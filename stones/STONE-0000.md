@@ -1,0 +1,43 @@
+---
+id: STONE-0000
+name: 围棋上帝棋谱集（God's Game-Record Set）
+status: active
+fields:
+  statement:
+    natural_language: >
+      固定规则 R（中国数子法、positional superko、贴目 k=7.5）下，
+      19×19 围棋的三元组 (X, Σ*, G*)：X 为双方最优着法下的贴目真值，
+      Σ* 为最优策略集，G* 为最优棋谱集（上帝棋谱集）。
+      核心问题：求 X 的非平凡认证区间 [L,U]（平凡界 [0,361]），
+      并刻画 G* 的基数与结构（是否"小而低变"）。
+    machine_checkable: 待 Lean 形式化（工作项 I1）；当前以 KataGo SGF 输入规范为准
+    rules_hash: chinese-scoring_positional-superko_komi-7.5
+  proposer:
+    who: 刘永刚（人机协作讨论中析出，2026-12）
+    how: AI 超越人类棋力后自然结晶的问题；公理化见论文《Bounding God》（arXiv: 待回填）
+  weight:
+    solver_class: any-algorithm
+    budget: 多项式时间/可设想算力
+    lower_bound: Robson 1983，广义围棋 EXPTIME 完备（PROVED 层）
+    level: 3
+    resistance_type: resource
+    evidence: >
+      见论文 §3；已发表严格求解前沿为 5×6（van der Werf & Winands 2009，30 交叉点）；
+      6×6 平衡值（数子法贴 2 子）有社区报告与会议演讲记录，
+      但无正式发表、机器可复核的完整证书（ESTIMATED 层）；
+      7×7 为下一个完全未触及的方棋盘。
+  resistance:
+    epsilon_series: KataGo 各代际贴目估计 X≈7（中国规则）/ 6（日本规则）——ESTIMATED 层
+    best_known: 认证下界 L=0、上界 U=361（平凡界，PROVED 层）
+  fertility:
+    spawned: [OP1 非平凡上界, OP2 求解7×7/9×9, OP3 天元消除,
+              OP4 贴目值函数结构, OP5 真值基准, OP6 上帝云几何]
+    citations: 论文参考文献（Schaeffer、Takizawa、van der Werf、
+               Berlekamp-Wolfe、Müller、lightvector 等）
+prize:
+  amount: 待定（分级兑付方案见《悬赏规则》；金额以托管激活公告为准）
+  status: 招商中
+  sponsor: 待定
+history:
+  - 2026-12 入册，石头零号，作为五字段格式范本
+---
