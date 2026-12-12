@@ -4,3 +4,6 @@ conjectures/assets/CONJ-0003/nhanes/PAXRAW_D.zip
 conjectures/assets/CONJ-0003/nhanes/PAXRAW_D.XPT
 conjectures/assets/CONJ-0003/nhanes/DEMO_D.XPT
 conjectures/assets/CONJ-0003/nhanes/part_*
+# WPP 生命表大数据（可重新下载）
+conjectures/assets/CONJ-0003/wpp/lifetable.csv.gz
+conjectures/assets/CONJ-0003/wpp/wpp_part_*
