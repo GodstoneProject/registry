@@ -1,0 +1,141 @@
+{
+  "experiment": "CONJ-0003 强形式数值先行 v0.2：c-η 等价性判决",
+  "date": "2026-12-12",
+  "rows": [
+    {
+      "eps": 0.07,
+      "eta": 0.075,
+      "B": null,
+      "C": {
+        "spike": true,
+        "median": 943.0,
+        "width90": 2.0
+      }
+    },
+    {
+      "eps": 0.07,
+      "eta": 0.15,
+      "B": {
+        "spike": true,
+        "median": 535.0,
+        "width90": 34.0
+      },
+      "C": {
+        "spike": true,
+        "median": 326.0,
+        "width90": 1.0
+      }
+    },
+    {
+      "eps": 0.07,
+      "eta": 0.3,
+      "B": {
+        "spike": true,
+        "median": 148.0,
+        "width90": 23.0
+      },
+      "C": {
+        "spike": true,
+        "median": 17.0,
+        "width90": 1.0
+      }
+    },
+    {
+      "eps": 0.14,
+      "eta": 0.075,
+      "B": null,
+      "C": {
+        "spike": true,
+        "median": 942.0,
+        "width90": 4.0
+      }
+    },
+    {
+      "eps": 0.14,
+      "eta": 0.15,
+      "B": {
+        "spike": false,
+        "Gamma": 0.5283822,
+        "delta": -0.0004620326378342865,
+        "win": [
+          515.0,
+          565.0
+        ]
+      },
+      "C": {
+        "spike": true,
+        "median": 325.0,
+        "width90": 3.0
+      }
+    },
+    {
+      "eps": 0.14,
+      "eta": 0.3,
+      "B": {
+        "spike": true,
+        "median": 148.0,
+        "width90": 46.0
+      },
+      "C": {
+        "spike": true,
+        "median": 17.0,
+        "width90": 2.0
+      }
+    },
+    {
+      "eps": 0.28,
+      "eta": 0.075,
+      "B": null,
+      "C": {
+        "spike": true,
+        "median": 941.0,
+        "width90": 8.0
+      }
+    },
+    {
+      "eps": 0.28,
+      "eta": 0.15,
+      "B": {
+        "spike": false,
+        "Gamma": 0.1238309,
+        "delta": -9.909431771484845e-05,
+        "win": [
+          485.0,
+          595.0
+        ]
+      },
+      "C": {
+        "spike": true,
+        "median": 325.0,
+        "width90": 6.0
+      }
+    },
+    {
+      "eps": 0.28,
+      "eta": 0.3,
+      "B": {
+        "spike": false,
+        "Gamma": 0.0804812,
+        "delta": -0.00018599809497754638,
+        "win": [
+          115.0,
+          195.0
+        ]
+      },
+      "C": {
+        "spike": true,
+        "median": 17.0,
+        "width90": 4.0
+      }
+    }
+  ],
+  "summary": {
+    "points": 9,
+    "N": 20000,
+    "A0": 0.8,
+    "T_years": 3,
+    "B_arm_gamma_fits": 3,
+    "C_arm_spikes": 9,
+    "note": "臂 B（漂移）产出可拟合 Gompertz；臂 C（镜像边界）产出尖峰死亡——同一间隙轨迹、不同 λ 行为 → 死亡率形状不同：朴素 c-η 等价在风险率层面被证伪，hazard 依赖 (gap, λ, σ) 联合。"
+  }
+}
