@@ -1,0 +1,63 @@
+{
+  "stone_id": "STONE-0001",
+  "track": "resistance",
+  "subject": {
+    "name": "baseline-random",
+    "type": "baseline"
+  },
+  "budget_tier": "B0",
+  "n_instances": 500,
+  "metrics": {
+    "P_optimal": 0.278,
+    "E_abs_delta": 7.436,
+    "format_fail_rate": 0.0,
+    "parse_fail_rate": 0.0,
+    "illegal_move_rate": 0.0,
+    "api_error_rate": 0.0,
+    "P_optimal_legal": 0.278
+  },
+  "breakdown": {
+    "by_layer": {
+      "extreme": {
+        "n": 200,
+        "P_optimal": 0.245,
+        "E_abs_delta": 11.265,
+        "P_optimal_legal": 0.245,
+        "parse_fail": 0,
+        "illegal_move": 0,
+        "api_error": 0
+      },
+      "fine": {
+        "n": 150,
+        "P_optimal": 0.2933,
+        "E_abs_delta": 5.0933,
+        "P_optimal_legal": 0.2933,
+        "parse_fail": 0,
+        "illegal_move": 0,
+        "api_error": 0
+      },
+      "mid": {
+        "n": 150,
+        "P_optimal": 0.3067,
+        "E_abs_delta": 4.6733,
+        "P_optimal_legal": 0.3067,
+        "parse_fail": 0,
+        "illegal_move": 0,
+        "api_error": 0
+      }
+    },
+    "by_optimality": {
+      "unique_opt": {
+        "n": 488,
+        "P_optimal": 0.2807
+      },
+      "multi_opt": {
+        "n": 12,
+        "P_optimal": 0.1667
+      }
+    }
+  },
+  "channel": "api-blind",
+  "source": "local baseline, seed 42 (v2 重判)",
+  "protocol": "STP v0.1 附录A（受测子集：ko=-1 且 prev_pass=False，披露时须注明）"
+}

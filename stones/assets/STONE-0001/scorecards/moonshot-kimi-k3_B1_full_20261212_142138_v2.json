@@ -1,0 +1,65 @@
+{
+  "stone_id": "STONE-0001",
+  "track": "resistance",
+  "subject": {
+    "name": "moonshot-kimi-k3",
+    "type": "llm",
+    "model": "kimi-k3"
+  },
+  "budget_tier": "B1",
+  "n_instances": 500,
+  "metrics": {
+    "P_optimal": 0.068,
+    "E_abs_delta": 16.584,
+    "format_fail_rate": 0.916,
+    "parse_fail_rate": 0.916,
+    "illegal_move_rate": 0.0,
+    "api_error_rate": 0.0,
+    "P_optimal_legal": 0.8095
+  },
+  "breakdown": {
+    "by_layer": {
+      "extreme": {
+        "n": 192,
+        "P_optimal": 0.1198,
+        "E_abs_delta": 15.8438,
+        "P_optimal_legal": 1.0,
+        "parse_fail": 169,
+        "illegal_move": 0,
+        "api_error": 0
+      },
+      "fine": {
+        "n": 154,
+        "P_optimal": 0.0065,
+        "E_abs_delta": 17.8182,
+        "P_optimal_legal": 0.5,
+        "parse_fail": 152,
+        "illegal_move": 0,
+        "api_error": 0
+      },
+      "mid": {
+        "n": 154,
+        "P_optimal": 0.0649,
+        "E_abs_delta": 16.2727,
+        "P_optimal_legal": 0.5882,
+        "parse_fail": 137,
+        "illegal_move": 0,
+        "api_error": 0
+      }
+    },
+    "by_optimality": {
+      "unique_opt": {
+        "n": 202,
+        "P_optimal": 0.1238
+      },
+      "multi_opt": {
+        "n": 147,
+        "P_optimal": 0.0612
+      }
+    },
+    "log_hash": "8080201c90328034"
+  },
+  "channel": "api-blind",
+  "source": "run log moonshot-kimi-k3_B1_full_20261212_142138.jsonl (v2 重判)",
+  "protocol": "STP v0.1 附录A（受测子集：ko=-1 且 prev_pass=False，披露时须注明）"
+}

@@ -1,0 +1,47 @@
+{
+  "stone_id": "STONE-0001",
+  "track": "resistance",
+  "subject": {
+    "name": "baseline-pass",
+    "type": "baseline"
+  },
+  "budget_tier": "B0",
+  "n_instances": 500,
+  "metrics": {
+    "P_optimal": 0.196,
+    "E_abs_delta": 7.708,
+    "format_fail_rate": 0.0
+  },
+  "breakdown": {
+    "by_layer": {
+      "extreme": {
+        "n": 192,
+        "P_optimal": 0.2969,
+        "E_abs_delta": 8.3438
+      },
+      "fine": {
+        "n": 154,
+        "P_optimal": 0.1753,
+        "E_abs_delta": 6.4221
+      },
+      "mid": {
+        "n": 154,
+        "P_optimal": 0.0909,
+        "E_abs_delta": 8.2013
+      }
+    },
+    "by_optimality": {
+      "unique_opt": {
+        "n": 202,
+        "P_optimal": 0.2129
+      },
+      "multi_opt": {
+        "n": 147,
+        "P_optimal": 0.3741
+      }
+    }
+  },
+  "channel": "api-blind",
+  "source": "local baseline, seed 42",
+  "protocol": "STP v0.1 附录A（受测子集：ko=-1 且 prev_pass=False，披露时须注明）"
+}

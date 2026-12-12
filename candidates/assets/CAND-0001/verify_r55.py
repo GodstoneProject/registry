@@ -170,8 +170,32 @@ def main():
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    with open(os.path.join(HERE, "out", "certificate_r55.json"), "w", encoding="utf-8") as f:
+    cert_path = os.path.join(HERE, "out", "certificate_r55.json")
+    run_path = os.path.join(HERE, "out", f"verify_run_{time.strftime('%Y%m%d_%H%M%S')}.json")
+    with open(run_path, "w", encoding="utf-8") as f:
         json.dump(cert, f, ensure_ascii=False, indent=2)
+    # D1 修复（2026-12-12）：核验运行写 verify_run_<ts>.json，不覆写原证书；
+    # 与原证书比对时剔除易变字段（timestamp/wall_seconds/seconds），不一致即退出码 1。
+    if os.path.exists(cert_path):
+        VOLATILE = {"timestamp", "wall_seconds", "seconds"}
+        def strip(d):
+            if isinstance(d, dict):
+                return {k: strip(v) for k, v in d.items() if k not in VOLATILE}
+            if isinstance(d, list):
+                return [strip(x) for x in d]
+            return d
+        old = strip(json.load(open(cert_path, encoding="utf-8")))
+        new = strip(cert)
+        if old == new:
+            print("与原证书比对（剔除易变字段）：一致 PASS")
+        else:
+            diff = [k for k in set(old) | set(new) if old.get(k) != new.get(k)]
+            print(f"与原证书比对：不一致 FAIL，差异字段 {diff}")
+            sys.exit(1)
+    else:
+        with open(cert_path, "w", encoding="utf-8") as f:
+            json.dump(cert, f, ensure_ascii=False, indent=2)
+        print("（首次运行：写入原证书）")
     print("\n判定：PASS —— R(5,5) ≥ 43 独立复算成立")
     print(json.dumps({k: cert[k] for k in ("cross_checks", "wall_seconds")}, ensure_ascii=False, indent=1))
 

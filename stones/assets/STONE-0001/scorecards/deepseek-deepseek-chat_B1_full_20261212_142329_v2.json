@@ -1,0 +1,65 @@
+{
+  "stone_id": "STONE-0001",
+  "track": "resistance",
+  "subject": {
+    "name": "deepseek-deepseek-chat",
+    "type": "llm",
+    "model": "deepseek-chat"
+  },
+  "budget_tier": "B1",
+  "n_instances": 500,
+  "metrics": {
+    "P_optimal": 0.24,
+    "E_abs_delta": 8.486,
+    "format_fail_rate": 0.172,
+    "parse_fail_rate": 0.0,
+    "illegal_move_rate": 0.172,
+    "api_error_rate": 0.0,
+    "P_optimal_legal": 0.2899
+  },
+  "breakdown": {
+    "by_layer": {
+      "extreme": {
+        "n": 192,
+        "P_optimal": 0.4896,
+        "E_abs_delta": 7.9115,
+        "P_optimal_legal": 0.6267,
+        "parse_fail": 0,
+        "illegal_move": 42,
+        "api_error": 0
+      },
+      "fine": {
+        "n": 154,
+        "P_optimal": 0.0714,
+        "E_abs_delta": 8.7403,
+        "P_optimal_legal": 0.0833,
+        "parse_fail": 0,
+        "illegal_move": 22,
+        "api_error": 0
+      },
+      "mid": {
+        "n": 154,
+        "P_optimal": 0.0974,
+        "E_abs_delta": 8.9481,
+        "P_optimal_legal": 0.1136,
+        "parse_fail": 0,
+        "illegal_move": 22,
+        "api_error": 0
+      }
+    },
+    "by_optimality": {
+      "unique_opt": {
+        "n": 202,
+        "P_optimal": 0.1881
+      },
+      "multi_opt": {
+        "n": 147,
+        "P_optimal": 0.5578
+      }
+    },
+    "log_hash": "5270c8c1136baafc"
+  },
+  "channel": "api-blind",
+  "source": "run log deepseek-deepseek-chat_B1_full_20261212_142329.jsonl (v2 重判)",
+  "protocol": "STP v0.1 附录A（受测子集：ko=-1 且 prev_pass=False，披露时须注明）"
+}

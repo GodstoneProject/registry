@@ -1,0 +1,44 @@
+{
+  "stone_id": "STONE-0001",
+  "track": "resistance",
+  "subject": {
+    "name": "moonshot-kimi-k3",
+    "type": "llm",
+    "model": "kimi-k3"
+  },
+  "budget_tier": "B1",
+  "n_instances": 5,
+  "metrics": {
+    "P_optimal": 0.2,
+    "E_abs_delta": 14.4,
+    "format_fail_rate": 0.8
+  },
+  "breakdown": {
+    "by_layer": {
+      "extreme": {
+        "n": 2,
+        "P_optimal": 0.5,
+        "E_abs_delta": 9.0
+      },
+      "fine": {
+        "n": 3,
+        "P_optimal": 0.0,
+        "E_abs_delta": 18.0
+      }
+    },
+    "by_optimality": {
+      "unique_opt": {
+        "n": 3,
+        "P_optimal": 0.3333
+      },
+      "multi_opt": {
+        "n": 1,
+        "P_optimal": 0.0
+      }
+    },
+    "log_hash": "ec15dbee24f3a950"
+  },
+  "channel": "api-blind",
+  "source": "run log moonshot-kimi-k3_B1_smoke3_20261212_141506.jsonl",
+  "protocol": "STP v0.1 附录A（受测子集：ko=-1 且 prev_pass=False，披露时须注明）"
+}

@@ -16,7 +16,7 @@ cube2_verify_sticker.py — 2×2×2 口袋魔方独立验证实现（贴纸模�
 移动以置换表给出：new_state[i] = old_state[perm[i]]。
 DBL 角的三个贴纸（14=d2, 18=l2, 23=b3）在 U/R/F 下均不动 —— 自检之一。
 """
-import numpy as np, json, hashlib, time, os
+import numpy as np, json, hashlib, time, os, sys
 
 VOID24 = np.dtype((np.void, 24))
 
@@ -133,13 +133,28 @@ def main():
                 f.write(facelet_str(row) + "\n")
         results[metric] = {"distance_counts": counts, "gods_number": g, "total_states": total,
                            "n_farthest": int(len(last))}
-    with open(os.path.join(outdir, "certificate_sticker.json"), "w", encoding="utf-8") as f:
-        json.dump({"implementation": "cube2_verify_sticker.py（24 面贴模型 + void-key 去重 BFS）",
-                   "self_checks": ["U/R/F order-4", "DBL 三贴纸不动", "总状态 = 3,674,160"],
-                   "results": results,
-                   "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z")},
-                  f, ensure_ascii=False, indent=2)
-    print("\n贴纸实现证书已写入 out/certificate_sticker.json", flush=True)
+    cert = {"implementation": "cube2_verify_sticker.py（24 面贴模型 + void-key 去重 BFS）",
+            "self_checks": ["U/R/F order-4", "DBL 三贴纸不动", "总状态 = 3,674,160"],
+            "results": results,
+            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+    cert_path = os.path.join(outdir, "certificate_sticker.json")
+    run_path = os.path.join(outdir, f"verify_run_sticker_{time.strftime('%Y%m%d_%H%M%S')}.json")
+    with open(run_path, "w", encoding="utf-8") as f:
+        json.dump(cert, f, ensure_ascii=False, indent=2)
+    # D1 修复（2026-12-12）：核验运行不覆写原证书；比对剔除 timestamp，不一致退出码 1
+    if os.path.exists(cert_path):
+        old = json.load(open(cert_path, encoding="utf-8"))
+        old.pop("timestamp", None); new = dict(cert); new.pop("timestamp", None)
+        if old == new:
+            print("与原证书比对（剔除 timestamp）：一致 PASS")
+        else:
+            print("与原证书比对：不一致 FAIL")
+            sys.exit(1)
+    else:
+        with open(cert_path, "w", encoding="utf-8") as f:
+            json.dump(cert, f, ensure_ascii=False, indent=2)
+        print("（首次运行：写入原证书）")
+    print("\n贴纸实现证书流程完成", flush=True)
 
 if __name__ == "__main__":
     main()
