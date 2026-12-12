@@ -1,0 +1,35 @@
+{
+  "entry": "CAND-0001 迷你锚点：R(5,5) ≥ 43 见证图独立复算",
+  "conclusion": "328 个 42 顶点图全部同时无 5 团、无 5 独立集 ⟹ R(5,5) > 42，即 R(5,5) ≥ 43",
+  "source": {
+    "file": "r55_42some.g6",
+    "url": "https://users.cecs.anu.edu.au/~bdm/data/ramsey.html",
+    "file_sha256": "067902e853d87b49bcef0d1d4c0e3bbadd238ee18bc65341b079a3ca4780eccb",
+    "provenance": "Exoo 1989 首构；McKay & Radziszowski 扩至 656（文件收 328，其余为补图）"
+  },
+  "verifier_A": {
+    "method": "全 5 子集代数判定（850,668 子集 × 10 边 × 328 图）",
+    "clique5_found": 0,
+    "indep5_found": 0,
+    "seconds": 30.1
+  },
+  "verifier_B": {
+    "method": "位并行 Bron–Kerbosch（Tomita 着色界），G 与补图双跑",
+    "max_omega_G": 4,
+    "max_omega_complement": 4,
+    "seconds": 0.7
+  },
+  "cross_checks": {
+    "graph_count": 328,
+    "edge_count_range": [
+      423,
+      430
+    ],
+    "distinct_degree_sequences": 97,
+    "complement_also_in_file": 0,
+    "note": "对每图同验'无5团+无5独立集'即同时覆盖其补图，故 328 行实际认证了全部 656 个已知见证"
+  },
+  "verdict": "PASS（双实现一致；与 Exoo/McKay–Radziszowski 档案声明一致）",
+  "wall_seconds": 30.2,
+  "timestamp": "2026-12-12T12:56:56+0800"
+}
