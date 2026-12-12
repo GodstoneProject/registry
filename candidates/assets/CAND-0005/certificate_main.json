@@ -1,0 +1,61 @@
+{
+  "implementation": "cube2_enumerate.py（角块排列×朝向表驱动 BFS）",
+  "model": "固定 DBL；7! × 3^6 = 3,674,160 状态",
+  "self_checks": [
+    "每个四分之一转 order-4",
+    "全状态可达（无 255 残留）",
+    "状态总数 = 3,674,160"
+  ],
+  "external_facts_checked": {
+    "qtm_gods_number": 14,
+    "htm_gods_number": 11,
+    "qtm_match": true,
+    "htm_match": true
+  },
+  "results": {
+    "qtm": {
+      "total_states": 3674160,
+      "gods_number": 14,
+      "distance_counts": [
+        1,
+        6,
+        27,
+        120,
+        534,
+        2256,
+        8969,
+        33058,
+        114149,
+        360508,
+        930588,
+        1350852,
+        782536,
+        90280,
+        276
+      ],
+      "n_farthest": 276,
+      "dist_sha256": "9a13a72b3cd81d1c2b6763e84c5c1c0cf72d6a8573c56cbe51034b7cf9bff22d"
+    },
+    "htm": {
+      "total_states": 3674160,
+      "gods_number": 11,
+      "distance_counts": [
+        1,
+        9,
+        54,
+        321,
+        1847,
+        9992,
+        50136,
+        227536,
+        870072,
+        1887748,
+        623800,
+        2644
+      ],
+      "n_farthest": 2644,
+      "dist_sha256": "5ea057297093be58ae3cbb36ef471415e30eb6b600356c2c0237f5174fb1e6c2"
+    }
+  },
+  "timestamp": "2026-12-12T12:12:50+0800"
+}

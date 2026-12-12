@@ -1,0 +1,90 @@
+{
+  "entry": "CAND-0005（2×2×2 口袋魔方迷你上帝地图）",
+  "triangulation": {
+    "qtm": {
+      "main_equals_sticker": true,
+      "main_equals_published_oeis": true,
+      "counts": [
+        1,
+        6,
+        27,
+        120,
+        534,
+        2256,
+        8969,
+        33058,
+        114149,
+        360508,
+        930588,
+        1350852,
+        782536,
+        90280,
+        276
+      ]
+    },
+    "htm": {
+      "main_equals_sticker": true,
+      "main_equals_published_oeis": true,
+      "counts": [
+        1,
+        9,
+        54,
+        321,
+        1847,
+        9992,
+        50136,
+        227536,
+        870072,
+        1887748,
+        623800,
+        2644
+      ]
+    }
+  },
+  "spectra": {
+    "qtm": {
+      "total": 3674160,
+      "mean": 10.6664,
+      "mode_d": 11,
+      "mode_frac": 0.3677,
+      "max_d": 14,
+      "tail_frac_at_max": 7.5e-05
+    },
+    "htm": {
+      "total": 3674160,
+      "mean": 8.7556,
+      "mode_d": 9,
+      "mode_frac": 0.5138,
+      "max_d": 11,
+      "tail_frac_at_max": 0.00072
+    }
+  },
+  "certificate_verdict": "PASS（主实现 = 贴纸实现 = OEIS 已发表分布，逐层一致）",
+  "hashes": {
+    "qtm": "9a13a72b3cd81d1c2b6763e84c5c1c0cf72d6a8573c56cbe51034b7cf9bff22d",
+    "htm": "5ea057297093be58ae3cbb36ef471415e30eb6b600356c2c0237f5174fb1e6c2"
+  },
+  "cross_domain_hole_test": {
+    "hypothesis": "若'值谱结构性空洞'是'最优值'的普遍性质，则魔方距离谱也应出现空洞",
+    "result": "阴性。魔方距离谱完整连续；围棋 CGT 值谱存在 ±7/±8 空洞",
+    "refinement_of_CONJ-0001": "空洞现象与'有界贴目计分'（bounded scoring）语义绑定，而非'最优值'概念的普遍性质。CGT 值由终局计分反向传播，计分边界的整量化（ integer quantization at the scoring boundary ）制造了谱的刚性约束；Cayley 图距离无此边界，故无空洞。CONJ-0001 的适用域应限定为'带整数值终局计分的完美信息博弈'。",
+    "tail_contrast": "围棋胖尾（74.2% 挤在极值）vs 魔方薄尾（0.0075% 在极值，众数层占 36.8%）。含义：围棋的'平凡必胜'局面占绝对多数，魔方的'最远点'是稀有孤岛 —— 两类系统的难度质量分布形态相反。",
+    "go_counterpart": {
+      "domain": "3×3 围棋 CGT 值谱",
+      "value_range": "[-9, 9] 整数",
+      "realized": "Spec = {0, ±1..±6, ±9}",
+      "holes": "±7, ±8（±8 已有所有权论证证明；±7 机制未解）",
+      "extreme_mass": "|v|=9 的状态占 74.2%（胖尾）",
+      "source": "STONE-0001 / CONJ-0001 证据页 v0.1"
+    },
+    "cube_counterpart": {
+      "domain": "2×2×2 魔方上帝距离谱",
+      "value_range_QTM": "[0, 14]",
+      "value_range_HTM": "[0, 11]",
+      "realized": "全部整数值，无任何空洞（BFS 层非空是 Cayley 图的构造性结果）",
+      "holes": "无 —— 阴性结果",
+      "extreme_mass": "QTM 最远层仅 0.007% 的状态（薄尾）；众数层 d=11 占 36.8%",
+      "source": "本目录 out/certificate_main.json + certificate_sticker.json + OEIS A079761/A079762"
+    }
+  }
+}

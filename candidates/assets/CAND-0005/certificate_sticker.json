@@ -1,0 +1,52 @@
+{
+  "implementation": "cube2_verify_sticker.py（24 面贴模型 + void-key 去重 BFS）",
+  "self_checks": [
+    "U/R/F order-4",
+    "DBL 三贴纸不动",
+    "总状态 = 3,674,160"
+  ],
+  "results": {
+    "qtm": {
+      "distance_counts": [
+        1,
+        6,
+        27,
+        120,
+        534,
+        2256,
+        8969,
+        33058,
+        114149,
+        360508,
+        930588,
+        1350852,
+        782536,
+        90280,
+        276
+      ],
+      "gods_number": 14,
+      "total_states": 3674160,
+      "n_farthest": 276
+    },
+    "htm": {
+      "distance_counts": [
+        1,
+        9,
+        54,
+        321,
+        1847,
+        9992,
+        50136,
+        227536,
+        870072,
+        1887748,
+        623800,
+        2644
+      ],
+      "gods_number": 11,
+      "total_states": 3674160,
+      "n_farthest": 2644
+    }
+  },
+  "timestamp": "2026-12-12T12:13:16+0800"
+}
