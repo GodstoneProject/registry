@@ -35,12 +35,13 @@ def inspect():
     print("n cols:", len(full_cols))
 
 def main():
-    use = ["LocID", "Location", "ISO3", "Time", "Sex", "AgeGrpStart", "mx"]
-    df = pd.read_csv(GZ, usecols=lambda c: c in use)
+    use = ["LocID", "Location", "ISO3_code", "Time", "Sex", "AgeGrpStart", "mx"]
+    df = pd.read_csv(GZ, usecols=use)
+    df = df[df["ISO3_code"].notna()]          # 只要主权国家/地区（有 ISO3）
     df = df[(df["AgeGrpStart"] >= AGE_MIN) & (df["AgeGrpStart"] < AGE_MAX)]
     df = df[df["mx"] > 0]
     rows = []
-    for (iso, loc, yr, sex), g in df.groupby(["ISO3", "Location", "Time", "Sex"]):
+    for (iso, loc, yr, sex), g in df.groupby(["ISO3_code", "Location", "Time", "Sex"]):
         if len(g) < 9:                      # 30-84 共 11 组，允许缺 2
             continue
         g = g.sort_values("AgeGrpStart")
