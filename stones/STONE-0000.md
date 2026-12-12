@@ -27,7 +27,14 @@ fields:
       但无正式发表、机器可复核的完整证书（ESTIMATED 层）；
       7×7 为下一个完全未触及的方棋盘。
   resistance:
-    epsilon_series: KataGo 各代际贴目估计 X≈7（中国规则）/ 6（日本规则）——ESTIMATED 层
+    epsilon_series: >
+      KataGo 各代际贴目估计 X≈7（中国规则）/ 6（日本规则）——ESTIMATED 层。
+      OP5b 回溯测量试点（2026-12-12，VERIFIED 层）：3×3 全解真值表
+      （49,426 状态，PROVED）上，四代 KataGo 权重 × 2,000 局面 × B=100：
+      b10c128(2020) P(Δ=0)=0.770, E[Δ]=0.41；b15c192(2020) 0.754, 0.63；
+      b18c384nbt(2024) 0.766, 0.27；zhizi-b40c768nbt(2026) 0.759, 0.50。
+      首观测：代际间无显著单调增益（平坦 ε(t)），与"已解决域"校准假设一致。
+      协议与脚本（gtp_backtest.py）公开可复算，SHA-256 清单见各 run 目录。
     best_known: 认证下界 L=0、上界 U=361（平凡界，PROVED 层）
   fertility:
     spawned: [OP1 非平凡上界, OP2 求解7×7/9×9, OP3 天元消除,
