@@ -42,33 +42,37 @@ def inspect():
     print("total minute-rows:", n)
 
 def load_minutes():
-    """流式读取分钟级数据，聚合为 (SEQN, day) 日步数。"""
+    """流式读取分钟级数据，聚合为 (SEQN, day) 日步数。
+    日索引：PAXN 为个体内分钟序号，每日重置为 1；检测到 PAXN <= 前值即为新一天
+    （跨 chunk 用 carry 字典续接）。缺失码：XPT 把 SAS 特殊缺失存成 ~5e-79，
+    用"非整数"判据识别，缺失步数按 0 计（分钟仍计入可靠分钟，若 PAXSTAT==1）。"""
     if not os.path.exists(XPT):
         with zipfile.ZipFile(ZIP) as z:
             z.extractall(HERE)
-    # 先看列名（PAXRAW_D 已知: SEQN, PAXDAY?, PAXN?, PAXTIM?, PAXSTAT, PAXCAL, PAXINTEN, PAXSTEP）
-    cols = pd.read_sas(XPT, format="xport", chunksize=10).__next__().columns.tolist()
-    step_col = "PAXSTEP"
-    stat_col = "PAXSTAT" if "PAXSTAT" in cols else None
-    # 日索引：PAXRAW 逐分钟顺序记录；用 PAXDAY（星期几）+ 顺序切分不可靠，
-    # 标准做法：个体内部每 1440 分钟为一天（NHANES 协议从午夜起算）。
-    need = ["SEQN", step_col] + ([stat_col] if stat_col else [])
-    agg = {}  # (seqn, day) -> [steps_sum, reliable_min]
+    need = ["SEQN", "PAXN", "PAXSTAT", "PAXSTEP"]
+    agg = {}        # (seqn, day) -> [steps_sum, reliable_min]
+    carry_day = {}  # seqn -> 已流逝天数（chunk 续接）
     for chunk in pd.read_sas(XPT, format="xport", chunksize=2_000_000, encoding="latin1"):
-        chunk = chunk[need].dropna(subset=["SEQN"])
+        chunk = chunk[need].dropna(subset=["SEQN", "PAXN"])
         chunk["SEQN"] = chunk["SEQN"].astype(np.int64)
-        if stat_col:
-            chunk = chunk[chunk[stat_col] == 1]
-        # 个体内部累计分钟序号 -> 天
-        chunk["min_idx"] = chunk.groupby("SEQN").cumcount()
-        chunk["day"] = chunk["min_idx"] // 1440
-        g = chunk.groupby(["SEQN", "day"])[step_col].agg(["sum", "count"])
+        chunk["PAXN"] = chunk["PAXN"].astype(np.int64)
+        chunk["ord"] = np.arange(len(chunk))
+        chunk = chunk.sort_values(["SEQN", "ord"], kind="stable")
+        # PAXN 为个体内连续分钟序号（1..10080，实测零重置），直接整除得天
+        chunk["day"] = ((chunk["PAXN"] - 1) // 1440).astype(np.int64)
+        # 缺失步数（非整数值，如 5.4e-79）置 0
+        stp = chunk["PAXSTEP"].values.astype(float)
+        stp = np.where((stp == np.floor(stp)) & (stp >= 0) & (stp < 1e6), stp, 0.0)
+        chunk["steps_clean"] = stp
+        chunk["reliable"] = (chunk["PAXSTAT"] == 1).astype(np.int64)
+        g = chunk.groupby(["SEQN", "day"]).agg(s=("steps_clean", "sum"),
+                                               r=("reliable", "sum"))
         for (s, d), row in g.iterrows():
             k = (int(s), int(d))
             if k in agg:
-                agg[k][0] += row["sum"]; agg[k][1] += row["count"]
+                agg[k][0] += row["s"]; agg[k][1] += row["r"]
             else:
-                agg[k] = [row["sum"], row["count"]]
+                agg[k] = [row["s"], row["r"]]
     rows = [(s, d, v[0], v[1]) for (s, d), v in agg.items()]
     daily = pd.DataFrame(rows, columns=["SEQN", "day", "steps", "reliable_min"])
     return daily

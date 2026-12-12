@@ -7,3 +7,5 @@ conjectures/assets/CONJ-0003/nhanes/part_*
 # WPP 生命表大数据（可重新下载）
 conjectures/assets/CONJ-0003/wpp/lifetable.csv.gz
 conjectures/assets/CONJ-0003/wpp/wpp_part_*
+conjectures/assets/CONJ-0003/nhanes/paxraw_d.zip
+conjectures/assets/CONJ-0003/nhanes/paxraw_d.xpt
