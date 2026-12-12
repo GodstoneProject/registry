@@ -31,9 +31,15 @@ fields:
     best_known: 认证下界 L=0、上界 U=361（平凡界，PROVED 层）
   fertility:
     spawned: [OP1 非平凡上界, OP2 求解7×7/9×9, OP3 天元消除,
-              OP4 贴目值函数结构, OP5 真值基准, OP6 上帝云几何]
+              OP4 贴目值函数结构, OP5 真值基准, OP6 上帝云几何,
+              STONE-0001 最优谱空间的拓扑]
     citations: 论文参考文献（Schaeffer、Takizawa、van der Werf、
                Berlekamp-Wolfe、Müller、lightvector 等）
+  refinements: >
+    已知细化方向（2026-12-12 备忘录）：① G* 应模掉棋盘对称与换序等价
+    （trace/event structure），序列计数无内在意义；② 每个最优谱配稳健性权重
+    w(ω)=沿途最优分支自由度之积；③ 上帝熵率 H(ε)=log|G_ε|（OP5 零成本可测）；
+    ④ 可解海岸线 R(t)：从官子向中盘推进的完全可解深度前沿。
 prize:
   amount: 待定（分级兑付方案见《悬赏规则》；金额以托管激活公告为准）
   status: 招商中

@@ -9,6 +9,7 @@
 | 编号 | 名称 | 级别 | 抗性类型 | ε(t) 最新 |
 |---|---|---|---|---|
 | [STONE-0000](../stones/STONE-0000.md) | 围棋上帝棋谱集 | 3 | resource | X≈7（ESTIMATED）/ 认证界 [0,361]（PROVED） |
+| [STONE-0001](../stones/STONE-0001.md) | 最优谱空间的拓扑 | 2 | computation | 3×3 完整地图（PROVED）：12,098 最优局面 / 1.22×10²³ 最优谱 |
 
 ## 举重榜
 
