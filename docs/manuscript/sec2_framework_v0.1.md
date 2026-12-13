@@ -122,13 +122,28 @@ geometry; our weak form and inverse problem have no counterpart there.
 Complementary, not overlapping: forward engineering vs. inverse
 measurement.
 
-*Lamiral 2026; Formanowicz & Krawczyk 2020.* The stochastic-kernel
-line's negative results on kernel-margin proxies must be answered by any
-measurement claim; our answer is the coupling clause — proxies fail
-exactly where the shrinkage does not couple into the observed channel's
-Jacobian (§4.2, CE-4b is the controlled instance).
+*Lamiral 2026 (Preprints 202611.0640).* The closest definitional
+neighbor: health is *defined* as membership in a stochastic,
+finite-horizon viability kernel (their H1), with the reserve-solvency
+apparatus built around it. The differences are of object and of
+direction: their kernel guards an active system's regulatory solvency
+over a chosen horizon, ours is the survival set of a passive
+physiological diffusion over the lifespan; theirs is a definition to
+be applied, ours is an object to be measured — the inverse problem
+(inferring the kernel from CSD shadows, §4) and the terminal problem
+(deriving the mortality law, §5b) have no counterpart there.
 
-*Dai et al. 2015; arXiv:2607.11350 (recovery-vs-escape diagnostics).*
+*Formanowicz & Krawczyk 2020 (PLoS ONE 15:e0239953).* The first
+medical viability-kernel application we know: kernels of
+[age, intima-media thickness] under statin control, forward-computed
+for treatment timing. Same object family, opposite question — they
+ask what the kernel *is* under a stated model and intervention, we ask
+what the kernel *does* under aging and how to see it without fitting
+the model. Their existence strengthens the premise that kernels belong
+in medicine; our inverse direction remains unoccupied.
+
+*Dai, Korolev & Gore 2015 (PNAS 112:10056–10061); Chekroun &
+Lucarini 2026 (arXiv:2607.11350, recovery-vs-escape diagnostics).*
 The closest philosophical precedent: indicators that discriminate
 "recovery failure" from "escape failure". Our discriminant plane is its
 dynamical-systems realization with an explicit third (boundary) channel;

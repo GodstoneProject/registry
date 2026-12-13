@@ -90,8 +90,9 @@ the diversity; we supply the dynamical reading):
   exponential hazard with late-life deceleration (§6 Law 2 makes the
   deceleration mandatory, not incidental);
 - **Spike phase → seabirds and other "maintenance–crash" species**
-  (Ricklefs 2009): physiological maintenance until a fast collapse, whose
-  window §6 Law 1 renders computable (W ≈ 3σ_x/c);
+  (Ricklefs & Scheuerlein 2001; Jones et al. 2014): physiological
+  maintenance until a fast collapse, whose window §6 Law 1 renders
+  computable (W ≈ 3σ_x/c);
 - **Low-mortality corner → negligible-senescence phenotypes** (naked
   mole-rat and relatives): recovery degradation without the noise to
   exploit it — death rates stay low not because repair is perfect but

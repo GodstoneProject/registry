@@ -70,10 +70,13 @@ The paper's limitations are architectural, not incidental.
 3. **Coupling, observed not proved.** The bridge conjecture's coupling
    clause is confirmed in a toy with one counterexample mapped; a
    general theorem is lacking.
-4. **Novelty checks pending.** Two priority audits (the constant 3 in
-   the moving-boundary literature; precedents for the two-mechanism
-   decomposition) are incomplete at submission time; where they
-   matter, claims are phrased "to our knowledge."
+4. **Novelty audit coverage.** Our priority audits (2026-12-13 report,
+   registry) found the qualitative deceleration anticipated by
+   Weitz & Fraser (2001) and Steinsaltz & Evans (2004) — reflected in
+   our claims — and no precedent for the two quantitative laws; but the
+   search did not systematically cover the Russian-school
+   moving-boundary literature, and all novelty statements carry
+   "to our knowledge" for that reason.
 5. **Species mapping is qualitative.** The mammalian/seabird/mole-rat
    correspondence is morphological, supported by literature hazard
    curves, not by fitted parameters per species.
