@@ -1,7 +1,7 @@
 # Phases of senescence: a viability-kernel theory linking critical slowing down to the shape of mortality laws
 
-Yonggang Liu (independent researcher) — GodstoneProject@163.com
-Manuscript v0.2 (assembled by assemble.py). Target: arXiv q-bio.QM, cross-list cond-mat.stat-mech.
+Yonggang Liu¹ (independent researcher) — GodstoneProject@163.com · Yajun Li² (affiliation TBD — to be confirmed)
+Manuscript v0.3 (assembled by assemble.py). Target: arXiv q-bio.QM, cross-list cond-mat.stat-mech.
 
 ## Abstract
 
