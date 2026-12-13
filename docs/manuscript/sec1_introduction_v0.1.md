@@ -33,8 +33,14 @@ measurable, and comparable across species and cohorts.
 The two traditions cite different literatures, use different data
 (longitudinal individual time series vs. cohort life tables), and answer
 different questions (how sick is this organism? vs. when do organisms
-like this one die?). To our knowledge, no framework derives the second
-tradition's objects from the first's. This paper proposes one.
+like this one die?). A first-passage tradition in demography — the
+vitality models descending from Strehler and Mildvan (1960) through
+Weitz and Fraser (2001) to Li and Anderson (2009, 2013) — does derive
+mortality from stochastic dynamics, but its processes have no restoring
+force and therefore no resilience, no recovery rate, and nothing for a
+CSD indicator to measure: the bridge to the first tradition is absent
+there as well. This paper proposes a framework in which both objects
+exist and are provably linked.
 
 ## 1.2 The observational degeneracy
 

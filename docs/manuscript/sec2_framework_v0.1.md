@@ -135,11 +135,41 @@ dynamical-systems realization with an explicit third (boundary) channel;
 the debt is acknowledged, the difference is mechanism typing with
 quantitative mortality-law output.
 
+*The vitality tradition (Strehler & Mildvan 1960; Anderson 1992; Weitz
+& Fraser 2001; Aalen & Gjessing 2001; Steinsaltz & Evans 2004; Li &
+Anderson 2009, 2013; Zhu, Zhou & Wang 2026).* This is the closest
+prior family, and the debt is substantial: death as first passage of a
+stochastic survival-capacity process is their founding move, and
+late-life mortality deceleration is known to be generic in Markov
+mortality models (Weitz & Fraser 2001; Steinsaltz & Evans 2004 — "a
+Markov process would need to be fairly pathological to escape such
+behavior"). Three differences mark our territory. (i) *Their process
+has no restoring force*: vitality is a Wiener process with drift, so
+there is no recovery rate $\lambda$, no resilience, and no object on
+which CSD indicators (recovery time, AC1) could be defined. Our two
+mechanisms decompose the *dynamics parameters* of a mean-reverting
+process ($\lambda$ decays vs. $B$ grows); their intrinsic/extrinsic
+partition decomposes *mortality event types* (boundary absorption vs.
+challenge shocks). The two decompositions are orthogonal, and only the
+first hosts CSD observables. (ii) *Our deceleration claim is
+quantitative, not qualitative*: that deceleration occurs is theirs;
+the zero-parameter identity $\Gamma^2/|\delta| = 2d_{\rm mid}^2$
+(§6, Law 2) — which turns the generic phenomenon into a falsifiable
+measurement — is, to our knowledge, new. (iii) *The mixed arm unifies
+the conventions*: vitality models walk the state toward a fixed wall;
+our $m=0$ arm sweeps the wall across a stationary state; the phase
+diagram's $m$-axis interpolates between the two conventions with the
+deterministic gap trajectory held fixed (§5, Methods M.1). We also
+flag Tarkhov, Menshikov & Fedichev (2017), who showed the
+Strehler–Mildvan correlation is a degenerate manifold of the Gompertz
+fit — the same degeneracy-aware spirit as our §3, one level up.
+
 *Reliability theory and the Gompertz tradition (Gompertz 1825;
 Gavrilov & Gavrilova).* First-passage mortality models are classical.
 The increment here: Γ is computed from kernel geometry (§5b) rather than
-postulated, and the late-life deceleration δ<0 appears as a geometric
-necessity (§6, Law 2), not a heterogeneity artifact.
+postulated, and the deceleration channel is isolated and quantified
+within this model class (§6, Law 2), complementing the frailty-based
+accounts.
 
 ## 2.6 Standing terminology
 

@@ -25,8 +25,9 @@ onto the mammalian, seabird ("maintenance-crash"), and naked-mole-rat
 phenotypes. Within the spike phase we find a scaling law for the crash
 window, W ≈ 3σ_x/c (CV = 4.5% over a 13.5× width range); within the
 Gompertz phase we derive the hazard exponent Γ(t) and a curvature
-identity, Γ²/|δ| = 2d_mid², making late-life mortality deceleration a
-geometric necessity in this model class, verified zero-parameter against
+identity, Γ²/|δ| = 2d_mid², that pins down the late-life mortality
+deceleration known to be generic in Markov mortality models (Weitz &
+Fraser 2001; Steinsaltz & Evans 2004), verified zero-parameter against
 40 simulated configurations (0.07 dex) — including the record of an
 earlier identity the data killed. We register three falsifiable
 predictions — a noise-dose response, activity- and blood-channel tests

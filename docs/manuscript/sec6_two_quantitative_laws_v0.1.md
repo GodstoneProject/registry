@@ -72,11 +72,15 @@ $$\Gamma(t) = \frac{g}{\sigma_x}\Bigl(u - \frac1u\Bigr), \qquad
 $$\frac{\Gamma^2}{|\delta|} = 2\sigma_x^2\,\frac{(u^2-1)^2}{u^2+1}
 \;\xrightarrow{u\gg1}\; 2\,d_{\mathrm{mid}}^2 .$$
 
-Two contents, in order of importance: (i) **late-life mortality
-deceleration is a geometric necessity** in this class — no frailty
-heterogeneity required; (ii) slope and curvature are locked by a
+Two contents, in order of importance: (i) late-life mortality
+deceleration is mandatory in this class — no frailty heterogeneity
+required (that deceleration is generic in Markov mortality models is
+known since Weitz & Fraser 2001 and Steinsaltz & Evans 2004; what is
+added here is an explicit moving-boundary instance with its sign
+pinned analytically); (ii) slope and curvature are locked by a
 zero-free-parameter identity, with the effective evaluation depth
-$d_{\mathrm{mid}}$ replacing the naive initial gap $d_0$.
+$d_{\mathrm{mid}}$ replacing the naive initial gap $d_0$ — the
+quantitative, falsifiable form of the deceleration statement.
 
 **The falsification record (kept in the paper on purpose).** Our first
 numerical sweep (sr_gamma_scan, 48 points) measured
