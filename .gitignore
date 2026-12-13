@@ -9,3 +9,7 @@ conjectures/assets/CONJ-0003/wpp/lifetable.csv.gz
 conjectures/assets/CONJ-0003/wpp/wpp_part_*
 conjectures/assets/CONJ-0003/nhanes/paxraw_d.zip
 conjectures/assets/CONJ-0003/nhanes/paxraw_d.xpt
+# NHANES 2003–04 周期原始文件（可重新下载，不入库）
+conjectures/assets/CONJ-0003/nhanes/PAXRAW_C.zip
+conjectures/assets/CONJ-0003/nhanes/paxraw_c.xpt
+conjectures/assets/CONJ-0003/nhanes/DEMO_C.XPT
