@@ -1,0 +1,5 @@
+{"pid": 0, "visits_req": 100, "winrate": 0.990390905, "scoreLead": 14.6134072, "scoreSelfplay": 15.2916227, "visits_real": 106, "wall_ms": 2805}
+{"pid": 1, "visits_req": 100, "winrate": 0.619417292, "scoreLead": 1.80285621, "scoreSelfplay": 1.25461383, "visits_real": 105, "wall_ms": 219}
+{"pid": 2, "visits_req": 100, "winrate": 0.67063363, "scoreLead": 2.40905197, "scoreSelfplay": 3.03635893, "visits_real": 107, "wall_ms": 228}
+{"pid": 3, "visits_req": 100, "winrate": 0.240090152, "scoreLead": -7.64503387, "scoreSelfplay": -9.4533499, "visits_real": 107, "wall_ms": 201}
+{"pid": 4, "visits_req": 100, "winrate": 0.996260621, "scoreLead": 17.1656739, "scoreSelfplay": 16.009129, "visits_real": 107, "wall_ms": 217}
