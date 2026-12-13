@@ -1,0 +1,7 @@
+﻿operator,produced,attempted,yield
+strict_nonstrict,551,1000,0.551
+direction_reverse,551,1000,0.551
+boundary_shift,252,1000,0.252
+constant_tweak,252,1000,0.252
+hypothesis_drop,541,1000,0.541
+quantifier_swap,1,1000,0.001
