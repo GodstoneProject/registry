@@ -120,6 +120,18 @@ the theory.
 5. The species mapping cites documented phenotypes; individual species
    placements are hypotheses until channel-resolved data arrive (CAND-0013).
 
+**Figure 3. The phase diagram of senescence.**
+Mixed-arm scan (63 configurations: 21 mixing levels m × 3 noise levels
+ε): Gompertz, catastrophic-spike, and negligible-senescence phases in
+the (m, ε) plane, with the critical line m*(ε). The first axis of the
+diagram is the dimensionless closure rate γ = g/(λσ_x) (concept bar,
+right). Species phenotypes map morphologically onto the phases:
+mammals (Gompertz), seabirds ("maintenance–crash", spike), and
+negligible-senescence species such as the naked mole-rat. Manifest:
+sr_mixed.json.
+
+![Figure 3](../../conjectures/assets/CONJ-0003/fig3_phase_diagram.png)
+
 ---
 
 ### Writing notes (not for the manuscript)

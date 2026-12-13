@@ -475,6 +475,19 @@ clean claim into a structural theory.
    ≈ −0.006); the pre-registration explicitly declines to adjudicate
    magnitude — direction only. Recorded, not interpreted.
 
+**Figure 1. Two mechanisms, one reading — and the human verdict.**
+(a) Schematic: mechanism 1 (recovery rate λ decays) and mechanism 2
+(damage-noise power B grows) produce the same slowing of recovery time
+but opposite trajectories of the fluctuation variance relative to
+baseline. (b) The DOSI fits of Pyrkov et al. (2021) redrawn (recovery
+time ε(a) and inverse variance 1/σ²(a), both extrapolating to zero in
+overlapping windows), together with the implied noise power
+B(a) = 2λ(a)σ_x²(a) from the OU identity — flat within the fits'
+uncertainty. Human aging, at the DOSI level, proceeds through
+mechanism 1 alone.
+
+![Figure 1](../../conjectures/assets/CONJ-0003/fig1_two_mechanisms.png)
+
 ## 4. The bridge: when does the shadow track the object?
 SR discriminant-experiment report v0.1, parameter-sweep & counterexample
 report v0.1.
@@ -628,6 +641,19 @@ literature and record it in Methods.
    requires it, and because both fixes *strengthened* the reported
    monotonicity.
 
+**Figure 2. The bridge conjecture and its discriminant experiment.**
+(a) The viability-kernel concept: physiological state space, survival
+set K, kernel boundary, and death as first passage. (b) Stage-2
+experiment on the SR model: as the kernel area shrinks (0.985 → 0.550),
+AC1 of the observed channel rises monotonically (0.82 → 0.9995);
+Spearman(kernel margin × AC1) = −1.0, while kernel margin × variance
+yields −0.93 — the shadow tracks the object only through the coupled
+channel. (c) The coupling clause: contraction couples into the
+observed channel's Jacobian (left) vs. the CE-4b counterexample, where
+kernel area collapses (0.738 → 0.192) while AC1 changes within ±0.005.
+
+![Figure 2](../../conjectures/assets/CONJ-0003/fig2_regime_map.png)
+
 ## 5. Three phases of senescence
 mixed-arm scan), derivation note v0.1 §6 (γ as phase axis).
 **Anchor figure**: Fig. 3. **Claims register**: C4 (phase diagram + γ axis),
@@ -746,6 +772,18 @@ the theory.
    governs when the 1-D reading transfers).
 5. The species mapping cites documented phenotypes; individual species
    placements are hypotheses until channel-resolved data arrive (CAND-0013).
+
+**Figure 3. The phase diagram of senescence.**
+Mixed-arm scan (63 configurations: 21 mixing levels m × 3 noise levels
+ε): Gompertz, catastrophic-spike, and negligible-senescence phases in
+the (m, ε) plane, with the critical line m*(ε). The first axis of the
+diagram is the dimensionless closure rate γ = g/(λσ_x) (concept bar,
+right). Species phenotypes map morphologically onto the phases:
+mammals (Gompertz), seabirds ("maintenance–crash", spike), and
+negligible-senescence species such as the naked mole-rat. Manifest:
+sr_mixed.json.
+
+![Figure 3](../../conjectures/assets/CONJ-0003/fig3_phase_diagram.png)
 
 ## 5b. The strong form: the Γ map
 **Notation**: consistent with §2 (framework). All numerical claims carry
@@ -1112,6 +1150,18 @@ phase criterion and the interpolation parameter between the two laws;
 the measured $Z$ drift 2.94→3.19 is Law 1's own trajectory along that
 interpolation, bracketed by the §5b anchors 2.97 (depletion) and 3.29
 (cloud sweep). One geometry, two laws, zero free parameters in either.
+
+**Figure 4. Two quantitative laws.**
+(a) Law 1 (crash-window scaling): width90·c versus σ_x for the 24
+spike-width configurations, collapsing onto the anchor line
+Z = width90·c/σ_x = 3.06 (IQR [3.00, 3.18], CV = 4.5%, over a 13.5×
+width range). (b) Law 2 (curvature identity): measured deceleration
+δ versus the zero-parameter prediction from the Γ map, 40
+configurations; points hug the diagonal (median |log₁₀ ratio| = 0.07
+dex ≈ 17%), with the falsified naive identity (d_mid → d_0) shown for
+reference. Manifests: sr_spikewidth.json, sr_derivation_check.json.
+
+![Figure 4](../../conjectures/assets/CONJ-0003/fig4_two_laws.png)
 
 ## 7. Predictions and how to kill them
 **Claims register**: P1 (E4 signature), P-a/P-c status, E3 knob signature.

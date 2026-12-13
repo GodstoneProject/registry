@@ -137,6 +137,18 @@ the measured $Z$ drift 2.94→3.19 is Law 1's own trajectory along that
 interpolation, bracketed by the §5b anchors 2.97 (depletion) and 3.29
 (cloud sweep). One geometry, two laws, zero free parameters in either.
 
+**Figure 4. Two quantitative laws.**
+(a) Law 1 (crash-window scaling): width90·c versus σ_x for the 24
+spike-width configurations, collapsing onto the anchor line
+Z = width90·c/σ_x = 3.06 (IQR [3.00, 3.18], CV = 4.5%, over a 13.5×
+width range). (b) Law 2 (curvature identity): measured deceleration
+δ versus the zero-parameter prediction from the Γ map, 40
+configurations; points hug the diagonal (median |log₁₀ ratio| = 0.07
+dex ≈ 17%), with the falsified naive identity (d_mid → d_0) shown for
+reference. Manifests: sr_spikewidth.json, sr_derivation_check.json.
+
+![Figure 4](../../conjectures/assets/CONJ-0003/fig4_two_laws.png)
+
 ---
 
 ### Writing notes (not for the manuscript)

@@ -154,6 +154,19 @@ literature and record it in Methods.
    requires it, and because both fixes *strengthened* the reported
    monotonicity.
 
+**Figure 2. The bridge conjecture and its discriminant experiment.**
+(a) The viability-kernel concept: physiological state space, survival
+set K, kernel boundary, and death as first passage. (b) Stage-2
+experiment on the SR model: as the kernel area shrinks (0.985 → 0.550),
+AC1 of the observed channel rises monotonically (0.82 → 0.9995);
+Spearman(kernel margin × AC1) = −1.0, while kernel margin × variance
+yields −0.93 — the shadow tracks the object only through the coupled
+channel. (c) The coupling clause: contraction couples into the
+observed channel's Jacobian (left) vs. the CE-4b counterexample, where
+kernel area collapses (0.738 → 0.192) while AC1 changes within ±0.005.
+
+![Figure 2](../../conjectures/assets/CONJ-0003/fig2_regime_map.png)
+
 ---
 
 ### Writing notes (not for the manuscript)

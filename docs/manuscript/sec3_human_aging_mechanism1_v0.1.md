@@ -132,6 +132,19 @@ clean claim into a structural theory.
    ≈ −0.006); the pre-registration explicitly declines to adjudicate
    magnitude — direction only. Recorded, not interpreted.
 
+**Figure 1. Two mechanisms, one reading — and the human verdict.**
+(a) Schematic: mechanism 1 (recovery rate λ decays) and mechanism 2
+(damage-noise power B grows) produce the same slowing of recovery time
+but opposite trajectories of the fluctuation variance relative to
+baseline. (b) The DOSI fits of Pyrkov et al. (2021) redrawn (recovery
+time ε(a) and inverse variance 1/σ²(a), both extrapolating to zero in
+overlapping windows), together with the implied noise power
+B(a) = 2λ(a)σ_x²(a) from the OU identity — flat within the fits'
+uncertainty. Human aging, at the DOSI level, proceeds through
+mechanism 1 alone.
+
+![Figure 1](../../conjectures/assets/CONJ-0003/fig1_two_mechanisms.png)
+
 ---
 
 ### Writing notes (not for the manuscript)
