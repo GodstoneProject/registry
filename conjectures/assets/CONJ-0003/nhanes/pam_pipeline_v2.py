@@ -114,5 +114,5 @@ def run(cycle):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cycle", required=True, choices=["C", "D"])
+    ap.add_argument("--cycle", required=True, choices=["C", "D", "E"])
     run(ap.parse_args().cycle)
