@@ -24,7 +24,7 @@ sec_heads = {
 }
 
 def clean(path):
-    txt = open(path, encoding='utf-8').read()
+    txt = open(path, encoding='utf-8-sig').read()
     txt = re.split(r"\n---\n\n### 写作注记|\n### 写作注记|\n### Writing notes|\n### 注记", txt)[0]
     lines = txt.split("\n")[1:]  # drop own title
     out = []
@@ -34,13 +34,13 @@ def clean(path):
         out.append(ln)
     return sec_heads[path] + "\n" + "\n".join(out).strip()
 
-sec0 = open("sec0_title_abstract_v0.1.md", encoding='utf-8').read()
+sec0 = open("sec0_title_abstract_v0.1.md", encoding='utf-8-sig').read()
 title_block = re.split(r"\n---\n\n## 翻译注记|\n## 翻译注记", sec0)[0].strip()
 title_block = title_block.replace("手稿 v0.1（中文版）。",
                                   "手稿 v0.1（中文版，由 assemble_zh.py 组装）。")
 
 body = "\n\n".join(clean(f) for f in order)
-refs = open("references.md", encoding='utf-8').read().strip()
+refs = open("references.md", encoding='utf-8-sig').read().strip()
 out = title_block + "\n\n" + body + "\n\n" + refs + "\n"
 
 # demote inner subsection headings
@@ -48,5 +48,5 @@ out = re.sub(r"^## (\d+\.\d)", r"### \1", out, flags=re.M)
 out = re.sub(r"^## (5b\.\d)", r"### \1", out, flags=re.M)
 out = re.sub(r"^## (M\.\d)", r"### \1", out, flags=re.M)
 
-open(OUT, "w", encoding='utf-8').write(out)
+open(OUT, "w", encoding='utf-8-sig').write(out)
 print("written:", OUT, len(out), "chars")
