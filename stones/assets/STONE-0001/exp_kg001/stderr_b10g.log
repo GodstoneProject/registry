@@ -1,0 +1,57 @@
+2026-12-13 13:27:06+0800: Running with following config:
+allowResignation = false
+hasButton = false
+koRule = SIMPLE
+logToStderr = true
+multiStoneSuicideLegal = false
+nnCacheSizePowerOfTwo = 20
+nnMaxBatchSize = 32
+nnMutexPoolSizePowerOfTwo = 16
+numAnalysisThreads = 1
+numSearchThreads = 8
+reportAnalysisWinratesAs = BLACK
+scoringRule = AREA
+taxRule = NONE
+
+2026-12-13 13:27:06+0800: Analysis Engine starting...
+2026-12-13 13:27:06+0800: KataGo v1.18.1
+2026-12-13 13:27:06+0800: nnRandSeed0 = 1152173182110196680
+2026-12-13 13:27:06+0800: After dedups: nnModelFile0 = D:/KimiData/kimi/tasks/2026-12-11/21-24-13-53f2003b/katago/b10c128-2020.txt.gz useFP16 auto
+2026-12-13 13:27:06+0800: Initializing neural net buffer to be size 19 * 19 allowing smaller boards
+2026-12-13 13:27:07+0800: Found OpenCL Platform 0: NVIDIA CUDA (NVIDIA Corporation) (OpenCL 3.0 CUDA 13.5.49)
+2026-12-13 13:27:07+0800: Found 1 device(s) on platform 0 with type CPU or GPU or Accelerator
+2026-12-13 13:27:07+0800: Found OpenCL Device 0: NVIDIA GeForce RTX 2060 SUPER (NVIDIA Corporation) (score 11000300)
+2026-12-13 13:27:07+0800: Creating context for OpenCL Platform: NVIDIA CUDA (NVIDIA Corporation) (OpenCL 3.0 CUDA 13.5.49)
+2026-12-13 13:27:07+0800: Using OpenCL Device 0: NVIDIA GeForce RTX 2060 SUPER (NVIDIA Corporation) OpenCL 3.0 CUDA (Extensions: cl_khr_global_int32_base_atomics cl_khr_global_int32_extended_atomics cl_khr_local_int32_base_atomics cl_khr_local_int32_extended_atomics cl_khr_fp64 cl_khr_3d_image_writes cl_khr_byte_addressable_store cl_khr_icd cl_khr_gl_sharing cl_nv_compiler_options cl_nv_device_attribute_query cl_nv_pragma_unroll cl_nv_d3d10_sharing cl_khr_d3d10_sharing cl_nv_d3d11_sharing cl_nv_copy_opts cl_nv_create_buffer cl_khr_int64_base_atomics cl_khr_int64_extended_atomics cl_khr_device_uuid cl_khr_pci_bus_info cl_khr_external_semaphore cl_khr_external_memory cl_khr_external_semaphore_win32 cl_khr_external_memory_win32 cl_khr_semaphore)
+2026-12-13 13:27:07+0800: Loaded tuning parameters from: D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\katago\engine-opencl/KataGoData/opencltuning/tune13_gpuNVIDIAGeForceRTX2060SUPER_x19_y19_c128_mv8.txt
+2026-12-13 13:27:08+0800: OpenCL backend thread 0: Model version 8
+2026-12-13 13:27:08+0800: OpenCL backend thread 0: Model name: b10c128-s1141046784-d204142634 (convnet, 2994503 params)
+2026-12-13 13:27:08+0800: OpenCL backend thread 0: FP16Storage true FP16Compute false FP16TensorCores true FP16TensorCoresFor1x1 true
+2026-12-13 13:27:08+0800: --------------
+2026-12-13 13:27:08+0800: WARNING: Config had unused keys! You may have a typo, an option you specified is being unused from D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+2026-12-13 13:27:08+0800: WARNING: Unused key 'allowResignation' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+2026-12-13 13:27:08+0800: WARNING: Unused key 'hasButton' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+2026-12-13 13:27:08+0800: WARNING: Unused key 'koRule' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+2026-12-13 13:27:08+0800: WARNING: Unused key 'multiStoneSuicideLegal' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+2026-12-13 13:27:08+0800: WARNING: Unused key 'scoringRule' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+2026-12-13 13:27:08+0800: WARNING: Unused key 'taxRule' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+2026-12-13 13:27:08+0800: --------------
+--------------
+WARNING: Config had unused keys! You may have a typo, an option you specified is being unused from D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+WARNING: Unused key 'allowResignation' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+WARNING: Unused key 'hasButton' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+WARNING: Unused key 'koRule' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+WARNING: Unused key 'multiStoneSuicideLegal' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+WARNING: Unused key 'scoringRule' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+WARNING: Unused key 'taxRule' in D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+--------------
+2026-12-13 13:27:08+0800: Loaded config D:\KimiData\kimi\tasks\2026-12-11\21-24-13-53f2003b\registry\stones\assets\STONE-0001\exp_kg001\kg001_analysis.cfg
+2026-12-13 13:27:08+0800: Loaded model D:/KimiData/kimi/tasks/2026-12-11/21-24-13-53f2003b/katago/b10c128-2020.txt.gz
+2026-12-13 13:27:08+0800: Analyzing up to 1 positions at a time in parallel
+2026-12-13 13:27:08+0800: Started, ready to begin handling requests
+2026-12-13 13:28:18+0800: D:/KimiData/kimi/tasks/2026-12-11/21-24-13-53f2003b/katago/b10c128-2020.txt.gz
+2026-12-13 13:28:18+0800: NN rows: 157334
+2026-12-13 13:28:18+0800: NN batches: 50975
+2026-12-13 13:28:18+0800: NN avg batch size: 3.08649
+2026-12-13 13:28:18+0800: GPU -1 finishing, processed 157334 rows 50975 batches
+2026-12-13 13:28:18+0800: All cleaned up, quitting
