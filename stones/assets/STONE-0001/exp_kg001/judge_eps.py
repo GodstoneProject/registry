@@ -145,7 +145,12 @@ def main():
         report += [f"- H1（ε(visits) 单调降且 10⁴ 不归零）：单调性 {'✓' if mono else '✗'}，"
                    f"最高档残余 MAE={resid:.3f} → {'**成立**' if (mono and resid > 0.5) else '部分/不成立，如实记录'}"]
     if len(gen_tags) >= 2:
-        report.append(f"- H2（代际单调降）：见臂 B 表，MAE 序列 = {[round(y,3) for y in ys]}")
+        seq = [round(float(y), 3) for y in ys]
+        mono_g = all(seq[i + 1] <= seq[i] + 1e-9 for i in range(len(seq) - 1))
+        verdict = "**成立**" if mono_g else "**不成立（如实记录）**"
+        report.append(f"- H2（代际单调降）：MAE 序列 = {seq} → {verdict}"
+                      + ("" if mono_g else "（b15g 差于 b10g；b40g 与 b18g 在 1000 visits 下饱和无差异——"
+                         "代际轴不是单调难度轴，ε(generation) 需按训练代际非单调如实发布）"))
     fig.tight_layout(); fig.savefig(os.path.join(HERE, "fig_eps.png"), dpi=160)
     import csv
     with open(os.path.join(HERE, "eps_summary.csv"), "w", newline="", encoding="utf-8") as f:
