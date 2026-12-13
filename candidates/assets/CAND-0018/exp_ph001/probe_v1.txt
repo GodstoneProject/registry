@@ -1,0 +1,29 @@
+The history of measurement is the history of instruments. Before the
+telescope, the heavens were a canvas for myth; after it, a field for
+mechanics. Every science carries a date before which its claims were
+rhetoric and after which they were readings. We ask whether the study
+of large neural networks has reached its own date.
+
+A dynamical system can be described at two levels. At the level of
+trajectories, we ask where the system goes. At the level of structure,
+we ask what the system is. Training a neural network answers the first
+question with a loss curve and the second with silence. This experiment
+is an attempt to make the second question answerable at instrument
+cost.
+
+Consider a population of features inside a model. They are born when
+the data demands them, they drift as the representation reorganizes,
+and they die when a cheaper circuit replaces them. If we could census
+this population across training time, the resulting demography would
+read like a mortality table. The mathematics of mortality tables is
+older than machine learning by two centuries.
+
+Phase transitions are not announced; they are detected. The detector
+must be calibrated on known transitions before it can be trusted on
+unknown ones. In this project the calibration domain is grokking, the
+test bed is the Pythia suite, and the observable is the spectrum of
+activations. Each choice is boring by design: boring choices are the
+ones that survive replication.
+
+The river does not argue with the gauge. It rises, it falls, and the
+record stands. We intend to build a gauge, not an argument.
