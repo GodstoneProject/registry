@@ -75,26 +75,30 @@ def eps_block(rows):
     serr = 1.0 - float(np.mean(signs)); serr_ci = boot_ci(1.0 - signs)
     order = np.argsort(-errs)
     worst = [(rows[i]["pid"], rows[i]["stratum"], round(float(errs[i]), 2)) for i in order[:10]]
-    ece, bins = calibration(rows)
+    bs, rel, res, bins = calibration(rows)
     return dict(n=len(rows), mae=mae, mae_ci=mae_ci, sign_err=serr, sign_err_ci=serr_ci,
                 p99=float(np.percentile(errs, 99)), emax=float(errs.max()), worst=worst,
-                ece=ece, cal_bins=bins)
+                bs=bs, rel=rel, res=res, cal_bins=bins)
 
 def calibration(rows, n_bins=10):
-    """ε5 校准：wr_mover 十分箱，实际 mover_win 频率 vs 平均预测。返回 (ECE, 箱表)。"""
+    """ε5 校准：wr_mover 十分箱，Brier 三分解（Murphy）：
+    BS = 可靠性 REL − 分辨力 RES + 不确定性 UNC。返回 (bs, rel, res, 箱表)。"""
     wr = np.array([r["wr_mover"] for r in rows])
     y = np.array([1.0 if r["outcome0"] == "mover_win" else 0.0 for r in rows])
+    N = len(rows); obar = float(y.mean()); unc = obar * (1 - obar)
     edges = np.linspace(0, 1, n_bins + 1)
     idx = np.clip(np.digitize(wr, edges[1:-1]), 0, n_bins - 1)
-    bins, ece = [], 0.0
+    bins, rel, res = [], 0.0, 0.0
     for k in range(n_bins):
         m = idx == k
         nk = int(m.sum())
         if nk == 0: continue
         conf = float(wr[m].mean()); acc = float(y[m].mean())
-        ece += nk / len(rows) * abs(acc - conf)
+        rel += nk / N * (conf - acc) ** 2
+        res += nk / N * (acc - obar) ** 2
         bins.append((k, nk, conf, acc))
-    return ece, bins
+    bs = rel - res + unc
+    return bs, rel, res, bins
 
 def fmt_ci(ci): return f"[{ci[0]:.3f}, {ci[1]:.3f}]"
 
@@ -109,6 +113,7 @@ def main():
          "> 自动生成（judge_eps_v2.py，B=1000 bootstrap，局面级重采样）。",
          f"> 视角自检：黑方 r={rb:.4f} vs 轮走方 r={rm:.4f}，采用 {persp}。",
          "> 相对 EXP-KG-001 v0.1：补 ε4/ε5 两维，全部读数带 CI；v1 报告留档，结论不重跑不修饰。",
+         "> ε5 口径：Brier 三分解（Murphy）BS = REL − RES + UNC，替代初版 ECE（proper scoring rule 合规，见附录 C）。",
          "",
          "## 缺维声明（规范 §2：禁只报 ε1，缺维必须标注）", "",
          "- **ε2（着法分布距离）：缺维。** v1 查询未取着法分布字段，需补查询臂；不重跑本批数据。",
@@ -125,8 +130,8 @@ def main():
         recs = runs[tag]
         by_vis = sorted({v for (_, v) in recs})
         R += [f"## 臂 A ε⃗(visits) — {tag}", "",
-              "| visits | n | ε1 MAE [CI] | ε3 符号错误率 [CI] | ε4 P99 | ε4 max | ε5 ECE |",
-              "|---|---|---|---|---|---|---|"]
+              "| visits | n | ε1 MAE [CI] | ε3 符号错误率 [CI] | ε4 P99 | ε4 max | ε5 Brier | REL | RES |",
+              "|---|---|---|---|---|---|---|---|---|"]
         xs, ys, ylo, yhi = [], [], [], []
         for k in by_vis:
             keys = [(p, k) for p in pos if (p, k) in recs]
@@ -134,11 +139,12 @@ def main():
             xs.append(k); ys.append(eb["mae"])
             ylo.append(eb["mae"] - eb["mae_ci"][0]); yhi.append(eb["mae_ci"][1] - eb["mae"])
             R.append(f"| {k} | {eb['n']} | {eb['mae']:.3f} {fmt_ci(eb['mae_ci'])} | "
-                     f"{eb['sign_err']:.3f} {fmt_ci(eb['sign_err_ci'])} | {eb['p99']:.3f} | {eb['emax']:.3f} | {eb['ece']:.4f} |")
+                     f"{eb['sign_err']:.3f} {fmt_ci(eb['sign_err_ci'])} | {eb['p99']:.3f} | {eb['emax']:.3f} | {eb['bs']:.4f} | {eb['rel']:.4f} | {eb['res']:.4f} |")
             summary_rows.append(dict(arm="A", tag=tag, visits=k, n=eb["n"], mae=round(eb["mae"], 4),
                                      mae_lo=round(eb["mae_ci"][0], 4), mae_hi=round(eb["mae_ci"][1], 4),
                                      sign_err=round(eb["sign_err"], 4), p99=round(eb["p99"], 4),
-                                     emax=round(eb["emax"], 4), ece=round(eb["ece"], 4)))
+                                     emax=round(eb["emax"], 4), brier=round(eb["bs"], 4),
+                                     rel=round(eb["rel"], 4), res=round(eb["res"], 4)))
         R.append("")
         ax.errorbar(xs, ys, yerr=[ylo, yhi], fmt="o-", capsize=3, label=tag)
         # 最高档最坏局面清单 + 校准明细
@@ -165,19 +171,20 @@ def main():
     ax = axes[1]
     if gen_tags:
         R += ["## 臂 B ε⃗(generation)", "",
-              "| 网络 | n | ε1 MAE [CI] | ε3 符号错误率 [CI] | ε4 P99 | ε4 max | ε5 ECE |",
-              "|---|---|---|---|---|---|---|"]
+              "| 网络 | n | ε1 MAE [CI] | ε3 符号错误率 [CI] | ε4 P99 | ε4 max | ε5 Brier | REL | RES |",
+              "|---|---|---|---|---|---|---|---|---|"]
         xs, ys, ylo, yhi = [], [], [], []
         for tag in gen_tags:
             eb = eps_block(metrics_for(pos, runs[tag], list(runs[tag]), persp))
             xs.append(tag); ys.append(eb["mae"])
             ylo.append(eb["mae"] - eb["mae_ci"][0]); yhi.append(eb["mae_ci"][1] - eb["mae"])
             R.append(f"| {tag} | {eb['n']} | {eb['mae']:.3f} {fmt_ci(eb['mae_ci'])} | "
-                     f"{eb['sign_err']:.3f} {fmt_ci(eb['sign_err_ci'])} | {eb['p99']:.3f} | {eb['emax']:.3f} | {eb['ece']:.4f} |")
+                     f"{eb['sign_err']:.3f} {fmt_ci(eb['sign_err_ci'])} | {eb['p99']:.3f} | {eb['emax']:.3f} | {eb['bs']:.4f} | {eb['rel']:.4f} | {eb['res']:.4f} |")
             summary_rows.append(dict(arm="B", tag=tag, visits=1000, n=eb["n"], mae=round(eb["mae"], 4),
                                      mae_lo=round(eb["mae_ci"][0], 4), mae_hi=round(eb["mae_ci"][1], 4),
                                      sign_err=round(eb["sign_err"], 4), p99=round(eb["p99"], 4),
-                                     emax=round(eb["emax"], 4), ece=round(eb["ece"], 4)))
+                                     emax=round(eb["emax"], 4), brier=round(eb["bs"], 4),
+                                     rel=round(eb["rel"], 4), res=round(eb["res"], 4)))
         R.append("")
         ax.bar(range(len(xs)), ys, yerr=[ylo, yhi], capsize=4, alpha=.8)
         ax.set_xticks(range(len(xs))); ax.set_xticklabels(xs, rotation=20, ha="right", fontsize=8)
@@ -237,7 +244,7 @@ def main():
     fig.tight_layout(); fig.savefig(os.path.join(HERE, "fig_eps_v2.png"), dpi=160)
     with open(os.path.join(HERE, "eps_summary_v2.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["arm", "tag", "visits", "n", "mae", "mae_lo", "mae_hi",
-                                          "sign_err", "p99", "emax", "ece"])
+                                          "sign_err", "p99", "emax", "brier", "rel", "res"])
         w.writeheader(); w.writerows(summary_rows)
     open(os.path.join(HERE, "EXP-KG-001b_判定报告_v0.1.md"), "w", encoding="utf-8-sig").write("\n".join(R))
     print("EXP-KG-001b 报告/图/CSV 已写出")
