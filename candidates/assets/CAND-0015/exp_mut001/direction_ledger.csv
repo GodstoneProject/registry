@@ -1,0 +1,8 @@
+﻿operator,direction,count
+boundary_shift,侧向,252
+constant_tweak,侧向,252
+direction_reverse,侧向,551
+hypothesis_drop,强化,541
+quantifier_swap,强化,1
+strict_nonstrict,弱化,283
+strict_nonstrict,强化,268
