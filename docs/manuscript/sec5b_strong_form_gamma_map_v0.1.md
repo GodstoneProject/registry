@@ -95,7 +95,7 @@ $$\beta(s) = \sqrt{1+s}\,\Bigl[u_0 - \tfrac{\gamma}{2}\ln(1+s)\Bigr],
 \qquad \beta''(s) < 0 \ \ \forall\,\gamma \ge 0 .$$
 Mean reversion is completely encoded as wall curvature — no approximation.
 This places the problem on the standard stage of Daniels' tangent/series
-approximation for curved boundaries.
+approximation for curved boundaries (Daniels 1996; Lo & Hui 2006).
 
 **Cloud-sweep limit (provable end).** As $\gamma \to \infty$ the death
 density converges pointwise to $g(\tau) \to \gamma\,\varphi(u_0-\gamma\tau)$:

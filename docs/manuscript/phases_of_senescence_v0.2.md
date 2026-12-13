@@ -879,7 +879,7 @@ $$\beta(s) = \sqrt{1+s}\,\Bigl[u_0 - \tfrac{\gamma}{2}\ln(1+s)\Bigr],
 \qquad \beta''(s) < 0 \ \ \forall\,\gamma \ge 0 .$$
 Mean reversion is completely encoded as wall curvature — no approximation.
 This places the problem on the standard stage of Daniels' tangent/series
-approximation for curved boundaries.
+approximation for curved boundaries (Daniels 1996; Lo & Hui 2006).
 
 **Cloud-sweep limit (provable end).** As $\gamma \to \infty$ the death
 density converges pointwise to $g(\tau) \to \gamma\,\varphi(u_0-\gamma\tau)$:
@@ -1494,6 +1494,7 @@ manifest that regenerates it.
 - Chhikara RS, Folks JL (1989). *The Inverse Gaussian Distribution: Theory, Methodology, and Applications*. Marcel Dekker, New York.
 - Dai L, Korolev KS, Gore J (2015). Relation between stability and resilience determines the performance of early warning signals under different environmental drivers. *PNAS* 112(32):10056–10061. doi:10.1073/pnas.1418415112.
 - Dai L, Vorselen D, Korolev KS, Gore J (2012). Generic indicators for loss of resilience before a tipping point leading to population collapse. *Science* 336:1175–1177. doi:10.1126/science.1219805.
+- Daniels HE (1996). Approximating the first crossing-time density for a curved boundary. *Bernoulli* 2(2):133–143.
 - Deffuant G, Gilbert N, eds. (2011). *Viability and Resilience of Complex Systems*. Springer.
 - Formanowicz D, Krawczyk JB (2020). Controlling the thickness of the atherosclerotic plaque by statin medication. *PLoS ONE* 15(10):e0239953. doi:10.1371/journal.pone.0239953.
 - Gavrilov LA, Gavrilova NS (2001). The reliability theory of aging and longevity. *J Theor Biol* 213:527–545.
@@ -1505,6 +1506,7 @@ manifest that regenerates it.
 - Lamiral OL (2026). Dissipative coherence: regulatory solvency and a formal, substrate-independent definition of health for active dissipative systems. *Preprints* 202611.0640. doi:10.20944/preprints202611.0640.v1 [version record to finalize]
 - Li T, Anderson JJ (2009). The vitality model: a way to understand population survival and demographic heterogeneity. *Theor Popul Biol* 76:118–131.
 - Li T, Anderson JJ (2013). Shaping human mortality patterns through intrinsic and extrinsic vitality processes. *Demographic Research* 28:341–372.
+- Lo CF, Hui CH (2006). Computing the first passage time density of a time-dependent Ornstein–Uhlenbeck process to a moving boundary. *Applied Mathematics Letters* 19:1399–1405.
 - Martin S (2004). The cost of restoration as a way of defining resilience: a viability approach applied to a model of lake eutrophication. *Ecology and Society* 9(2):8.
 - Mathias J-D, Anderies JM, Janssen MA (2017). On our rapidly shrinking capacity to comply with the planetary boundaries on climate change. *Scientific Reports* 7:42061.
 - Pyrkov TV, Avchaciov K, Tarkhov AE, et al. (2021). Longitudinal analysis of blood markers reveals progressive loss of resilience and predicts human lifespan limit. *Nat Commun* 12:2765.
@@ -1518,5 +1520,6 @@ manifest that regenerates it.
 - Zhavoronkov A, et al. (2026). Control theory of aging. *arXiv:2605.16781*.
 - Zhu X, Zhou KQ, Wang Z (2026). Mortality modeling via vitality: model constructions and actuarial applications. *Insurance: Mathematics and Economics* 126:103181.
 
-*状态（2026-12-13）：全部 31 条已核全记录；Lamiral 预印本版本号、
-Ghusinga 2019 会议论文集页码两处留待投稿前终核。*
+*状态（2026-12-13）：33 条。31 条已核全记录；Daniels (1996) 与
+Lo & Hui (2006) 为方法学传承补充（投稿终核报告 v0.1 §1 建议）。
+Lamiral 预印本版本号、Ghusinga 2019 会议论文集页码两处留待投稿前终核。*

@@ -77,7 +77,7 @@ $X = e^{\tau}Y$、$s = e^{2\tau}-1$，则 $X(s)$ 为标准布朗运动，
 $$\beta(s) = \sqrt{1+s}\,\Bigl[u_0 - \tfrac{\gamma}{2}\ln(1+s)\Bigr],
 \qquad \beta''(s) < 0 \ \ \forall\,\gamma \ge 0$$
 处被吸收。均值回复完全被编码为墙的曲率——无近似。这把问题放到
-Daniels 切线/级数近似的标准舞台上。
+Daniels 切线/级数近似的标准舞台上（Daniels 1996；Lo & Hui 2006）。
 
 **云扫极限（可证端）。** $\gamma \to \infty$ 时死亡密度逐点收敛
 到 $g(\tau) \to \gamma\,\varphi(u_0-\gamma\tau)$：初始位置云被
