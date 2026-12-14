@@ -22,7 +22,7 @@ def main():
     for sz in sizes:
         d = act[act["size"] == sz]
         steps = sorted(d["step"].unique())
-        layers = sorted(d["layer"].unique())
+        layers = sorted(d["layer"].unique(), key=lambda x: int(x))
         Z = np.full((len(layers), len(steps)), np.nan)
         for i, l in enumerate(layers):
             for j, st in enumerate(steps):
@@ -31,7 +31,7 @@ def main():
                     Z[i, j] = sel.iloc[0]
         fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(13, 4.5))
         im = ax0.imshow(Z, aspect="auto", origin="lower",
-                        extent=[0, len(steps)-1, layers[0], layers[-1]])
+                        extent=[0, len(steps)-1, int(layers[0]), int(layers[-1])])
         ax0.set_xticks(range(len(steps)))
         ax0.set_xticklabels([str(s) for s in steps], rotation=90, fontsize=6)
         ax0.set_xlabel("step"); ax0.set_ylabel("layer")
