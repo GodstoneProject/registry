@@ -1,0 +1,8 @@
+{
+ "protocol": "EXP-PH-001 v0.1",
+ "probe_sha256_16": "18d85d4f3c19b13c",
+ "cone_correction": "centering; raw also archived",
+ "device": "cpu",
+ "entries_done": 56,
+ "code": "spectral_scan.py"
+}

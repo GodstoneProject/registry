@@ -91,6 +91,12 @@ def main():
     csv_path = os.path.join(HERE, "spectral.csv")
     new = not os.path.exists(csv_path)
     import csv
+    done = set()
+    if not new:  # 断点续跑：跳过 CSV 已有的 (size, step)
+        with open(csv_path, encoding="utf-8") as _f:
+            for _r in csv.DictReader(_f):
+                done.add((_r["size"], _r["step"]))
+        print(f"resume: {len(done)} checkpoints already in csv")
     with open(csv_path, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if new:
@@ -98,6 +104,9 @@ def main():
         t0 = time.time()
         for i, e in enumerate(entries):
             tag = f"{e['size']}@{e['revision']}"
+            if (e["size"], str(e["step"])) in done:
+                print(f"[{i+1}/{len(entries)}] {tag} skip（已在 csv）")
+                continue
             try:
                 rows = scan_checkpoint(e["repo"], e["revision"], probe, args.device)
             except Exception as ex:
