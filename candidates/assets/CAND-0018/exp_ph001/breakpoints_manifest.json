@@ -1,0 +1,16 @@
+{
+ "protocol": "EXP-PH-001 v0.2 breakpoint test",
+ "x_transform": "log2(step+1)",
+ "arm_A": {
+  "design": "fixed-smoothness spline residual envelope; df grid 3/4/6/8; Rice-MAD sigma; gaussian parametric envelope, B=2000",
+  "reading": "NOT a noise test: curves are deterministic; informative quantity is T_obs/sigma — the noise scale a continuous drift story must postulate, in units of empirical jitter",
+  "rationale": "smoothness fixed a priori (adaptive baseline bends at kinks and vacuates the test)"
+ },
+ "arm_B": {
+  "design": "GCV adaptive spline vs continuous piecewise linear k=1..3 exact DP; deltaBIC; iid residual bootstrap B=2000, two tails",
+  "verdict_rule": "delta>0 & p_right<0.05 → piecewise wins; delta<0 & p_left<0.05 → continuous wins; else undecidable"
+ },
+ "rng_seed": 20261214,
+ "code": "breakpoint_test.py",
+ "n_curves": 20
+}
