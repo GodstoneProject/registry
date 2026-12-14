@@ -63,4 +63,4 @@
 
 ---
 
-[提名一块石头](../../../issues/new) · [参与与治理](../CONTRIBUTING.md) · 联系：GodstoneProject@163.com
+[提名一块石头](https://github.com/GodstoneProject/registry/issues/new) · [参与与治理](../CONTRIBUTING.md) · 联系：GodstoneProject@163.com

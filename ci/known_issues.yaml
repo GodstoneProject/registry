@@ -1,0 +1,41 @@
+# CI 豁免登记（早产报告守卫 G1 等）
+# 规则：历史报告遵循"v 版留档不删改"，不回填资产引用；
+# 在此登记后降级为 WARN。新报告一律不得豁免。
+# 每条须给理由；到期机制 v1 未实现，人工维护。
+
+- file: stones/assets/STONE-0001/exp_kg001/EXP-KG-001_判定报告_v0.1.md
+  check: G1
+  reason: 2026-12-13 前历史报告，自动生成器未输出资产引用；数据文件
+    （eps_summary.csv 等）在同目录在库，仅正文未点名。留档不删改，故豁免。
+
+- file: stones/assets/STONE-0001/exp_kg001/EXP-KG-001b_判定报告_v0.1.md
+  check: G1
+  reason: 同上：judge_eps_v2.py 自动生成，资产同目录在库未点名。
+
+- file: candidates/assets/CAND-0015/exp_mut001/Lean连通性探针报告_v0.1.md
+  check: G1
+  reason: 连通性探针性质（环境可达性记录），无数据资产产物；
+    MANIFEST.md 同目录记录输入。历史文件留档，故豁免。
+
+- file: conjectures/CONJ0002_跨谜题检验报告_v0.2.md
+  check: G1
+  reason: 纯文本交叉检验记录，证据为内嵌表格而非独立资产文件。
+    历史文件留档，故豁免。
+
+- file: conjectures/CONJ0003_T2_人类机制分解报告_v0.1.md
+  check: G1
+  reason: 同上：机制分解文本记录，无独立资产。历史留档，故豁免。
+
+- file: docs/reports/EXP-003_猜想轨首测判分报告_v0.1.md
+  check: G1
+  reason: 引用的 judgement_20261212_195340.json 为本地判分输出，
+    当时未入库（证据外置）。历史留档，故豁免；新报告必须资产入库。
+
+- file: docs/reports/κ首测报告_v0.1.md
+  check: G1
+  reason: 引用的 summary.json 未入库（证据外置）。历史留档，故豁免。
+
+- file: docs/新颖性尽调报告_v0.1.md
+  check: G1
+  reason: 文献尽调记录，证据为引文列表而非数据资产。
+    历史留档，故豁免。

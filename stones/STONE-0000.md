@@ -14,7 +14,7 @@ fields:
     rules_hash: chinese-scoring_positional-superko_komi-7.5
   proposer:
     who: 刘永刚（人机协作讨论中析出，2026-12）
-    how: AI 超越人类棋力后自然结晶的问题；公理化见论文《Bounding God》（arXiv: 待回填）
+    how: "AI 超越人类棋力后自然结晶的问题；公理化见论文《Bounding God》（arXiv: 待回填）"
   weight:
     solver_class: any-algorithm
     budget: 多项式时间/可设想算力
@@ -62,5 +62,5 @@ prize:
   status: 招商中
   sponsor: 待定
 history:
-  - 2026-12 入册，石头零号，作为五字段格式范本
+  - 2026-12-11 入册，石头零号，作为五字段格式范本
 ---
