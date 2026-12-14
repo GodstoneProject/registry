@@ -22,12 +22,22 @@ def sparse_steps():
     s += list(range(8000, 144000, 8000))
     return sorted(set(s))
 
+def gapfill_steps():
+    """v1.1：v1 稀疏子集 + (512,8000) 窗口补采（E3 窗口事件升级判据，
+    2026-12-14 EXP-PH-001 v0.2 报告 §5-1）。"""
+    s = sparse_steps()
+    s += list(range(1000, 8000, 1000))
+    return sorted(set(s))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sizes", nargs="+", default=["70m", "160m"])
     ap.add_argument("--full", action="store_true", help="全量 154 步而非稀疏子集")
+    ap.add_argument("--gapfill", action="store_true",
+                    help="v1.1：稀疏子集 + (512,8000) 窗口补采")
     args = ap.parse_args()
-    steps = all_steps() if args.full else sparse_steps()
+    steps = all_steps() if args.full else (
+        gapfill_steps() if args.gapfill else sparse_steps())
     entries = []
     for sz in args.sizes:
         assert sz in SIZES, f"未知尺寸 {sz}"
@@ -39,8 +49,9 @@ def main():
                 "files": ["config.json", "model.safetensors"],
             })
     out = {
-        "protocol": "EXP-PH-001 v0.1",
-        "mode": "full" if args.full else "sparse-v1",
+        "protocol": "EXP-PH-001 v0.1" if not args.gapfill else "EXP-PH-001 v0.2",
+        "mode": ("full" if args.full else
+                 ("sparse-v1.1-gapfill" if args.gapfill else "sparse-v1")),
         "n_models": len(args.sizes), "n_steps_per_model": len(steps),
         "entries": entries,
     }

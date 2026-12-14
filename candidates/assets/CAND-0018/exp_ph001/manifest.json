@@ -2,7 +2,7 @@
  "protocol": "EXP-PH-001 v0.1",
  "mode": "sparse-v1",
  "n_models": 2,
- "n_steps_per_model": 28,
+ "n_steps_per_model": 35,
  "entries": [
   {
    "size": "70m",
@@ -109,6 +109,76 @@
    "step": 512,
    "repo": "EleutherAI/pythia-70m-deduped",
    "revision": "step512",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "70m",
+   "step": 1000,
+   "repo": "EleutherAI/pythia-70m-deduped",
+   "revision": "step1000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "70m",
+   "step": 2000,
+   "repo": "EleutherAI/pythia-70m-deduped",
+   "revision": "step2000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "70m",
+   "step": 3000,
+   "repo": "EleutherAI/pythia-70m-deduped",
+   "revision": "step3000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "70m",
+   "step": 4000,
+   "repo": "EleutherAI/pythia-70m-deduped",
+   "revision": "step4000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "70m",
+   "step": 5000,
+   "repo": "EleutherAI/pythia-70m-deduped",
+   "revision": "step5000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "70m",
+   "step": 6000,
+   "repo": "EleutherAI/pythia-70m-deduped",
+   "revision": "step6000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "70m",
+   "step": 7000,
+   "repo": "EleutherAI/pythia-70m-deduped",
+   "revision": "step7000",
    "files": [
     "config.json",
     "model.safetensors"
@@ -389,6 +459,76 @@
    "step": 512,
    "repo": "EleutherAI/pythia-160m-deduped",
    "revision": "step512",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "160m",
+   "step": 1000,
+   "repo": "EleutherAI/pythia-160m-deduped",
+   "revision": "step1000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "160m",
+   "step": 2000,
+   "repo": "EleutherAI/pythia-160m-deduped",
+   "revision": "step2000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "160m",
+   "step": 3000,
+   "repo": "EleutherAI/pythia-160m-deduped",
+   "revision": "step3000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "160m",
+   "step": 4000,
+   "repo": "EleutherAI/pythia-160m-deduped",
+   "revision": "step4000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "160m",
+   "step": 5000,
+   "repo": "EleutherAI/pythia-160m-deduped",
+   "revision": "step5000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "160m",
+   "step": 6000,
+   "repo": "EleutherAI/pythia-160m-deduped",
+   "revision": "step6000",
+   "files": [
+    "config.json",
+    "model.safetensors"
+   ]
+  },
+  {
+   "size": "160m",
+   "step": 7000,
+   "repo": "EleutherAI/pythia-160m-deduped",
+   "revision": "step7000",
    "files": [
     "config.json",
     "model.safetensors"
